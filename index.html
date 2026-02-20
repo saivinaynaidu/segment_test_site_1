@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  !function(){var i="analytics",analytics=window[i]=window[i]||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","screen","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware","register"];analytics.factory=function(e){return function(){if(window[i].initialized)return window[i][e].apply(window[i],arguments);var n=Array.prototype.slice.call(arguments);if(["track","screen","alias","group","page","identify"].indexOf(e)>-1){var c=document.querySelector("link[rel='canonical']");n.push({__t:"bpc",c:c&&c.getAttribute("href")||void 0,p:location.pathname,u:location.href,s:location.search,t:document.title,r:document.referrer})}n.unshift(e);analytics.push(n);return analytics}};for(var n=0;n<analytics.methods.length;n++){var key=analytics.methods[n];analytics[key]=analytics.factory(key)}analytics.load=function(key,n){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.setAttribute("data-global-segment-analytics-key",i);t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r);analytics._loadOptions=n};analytics._writeKey="UZE4iu6JwnDh41gmUmqHOq3H3CYhUCsy";;analytics.SNIPPET_VERSION="5.2.0";
+  analytics.load("UZE4iu6JwnDh41gmUmqHOq3H3CYhUCsy");
+  analytics.page();
+  }}();
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home • Segment Test Site</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/analytics-init.js"></script>
+</head>
+<body data-page="home">
+<header>
+  <h1>Segment Test Site</h1>
+  <nav>
+    <button id="nav-home" class="secondary">Home</button>
+    <button id="nav-products" class="secondary">Products</button>
+    <button id="nav-checkout" class="secondary">Checkout</button>
+    <button id="nav-login" class="secondary">Login</button>
+  </nav>
+</header>
+<div class="container">
+
+<h2>Home</h2>
+<p>Use the buttons below to fire demo events and then check your Source → Debugger in Segment.</p>
+<div class="grid">
+  <div>
+    <h3>Track</h3>
+    <p>Send a simple <span class="code">track</span> event.</p>
+    <button id="btn-track">Track: Button Clicked</button>
+  </div>
+  <div>
+    <h3>Write Key</h3>
+    <p>Current key (if set): <span class="code" id="key-display">(stored in localStorage)</span></p>
+    <button id="btn-set-key">Set/Change Write Key</button>
+    <button id="btn-clear-key" class="secondary">Clear Key</button>
+  </div>
+</div>
+<script>
+  (function(){
+    var disp = document.getElementById('key-display');
+    try {
+      var k = localStorage.getItem('SEGMENT_WRITE_KEY') || (window.SEGMENT_WRITE_KEY !== 'SEGMENT_WRITE_KEY_HERE' ? window.SEGMENT_WRITE_KEY : '(none)');
+      disp.textContent = k || '(none)';
+    } catch (e) {}
+    var setBtn = document.getElementById('btn-set-key');
+    var clearBtn = document.getElementById('btn-clear-key');
+    setBtn && setBtn.addEventListener('click', function(){
+      var k = prompt('Enter your Segment Write Key:');
+      if (k){
+        try { localStorage.setItem('SEGMENT_WRITE_KEY', k); } catch (e) {}
+        location.reload();
+      }
+    });
+    clearBtn && clearBtn.addEventListener('click', function(){
+      try { localStorage.removeItem('SEGMENT_WRITE_KEY'); } catch (e) {}
+      location.reload();
+    });
+  })();
+</script>
+
+</div>
+<div class="footer">This lightweight demo uses Segment analytics.js. Configure your Write Key in <span class="code">assets/config.js</span> or via <span class="code">localStorage</span>.</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
